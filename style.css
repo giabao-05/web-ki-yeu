@@ -1,0 +1,844 @@
+:root {
+  --ink: #173f42;
+  --pink: #b9e4df;
+  --pink-dark: #579f9a;
+  --cream: #edf7f5;
+  --blue: #d8eeec;
+  --paper: #fbfefd;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #dfeeea;
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+
+.invitation {
+  width: 100%;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0 7%;
+  border-bottom: 1px solid rgba(36, 48, 59, 0.1);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.brand-mark {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  position: absolute;
+  right: 7%;
+}
+
+.nav-links a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nav-links a:hover { color: var(--pink-dark); }
+
+.invite-page {
+  min-height: 100vh;
+  background: #dce7eb;
+}
+
+.invite-page .nav {
+  width: min(100%, 760px);
+  height: 68px;
+  margin: 0 auto;
+  border: 0;
+}
+
+.invite-page .brand {
+  color: #1d3d72;
+  font-family: "Playfair Display", serif;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+}
+
+.poster {
+  width: min(calc(100% - 32px), 760px);
+  min-height: 1100px;
+  aspect-ratio: 9 / 16;
+  margin: 18px auto 56px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.92), transparent 58%),
+    repeating-linear-gradient(3deg, rgba(28, 54, 82, 0.025) 0 1px, transparent 1px 5px),
+    linear-gradient(145deg, #d6e0e6, #edf2f2 45%, #cbd9e1);
+  box-shadow: 0 28px 80px rgba(27, 49, 73, 0.2);
+}
+
+.poster::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  z-index: 1;
+  border: 1px solid rgba(30, 55, 81, 0.16);
+  pointer-events: none;
+}
+
+.poster-collage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.paper-scrap {
+  position: absolute;
+  top: 26px;
+  left: -24px;
+  width: 76%;
+  height: 150px;
+  transform: rotate(-4deg);
+  background:
+    repeating-linear-gradient(175deg, transparent 0 13px, rgba(38, 48, 61, 0.3) 14px 15px, transparent 16px 21px),
+    linear-gradient(180deg, #e8e4de, #c8cbd0);
+  box-shadow: 0 10px 24px rgba(30, 44, 60, 0.2);
+  opacity: 0.86;
+}
+
+.disco-ball {
+  width: 150px;
+  aspect-ratio: 1;
+  position: absolute;
+  top: 132px;
+  left: 28px;
+  border: 5px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 13px, rgba(255, 255, 255, 0.7) 14px 15px),
+    repeating-linear-gradient(90deg, transparent 0 13px, rgba(35, 54, 76, 0.22) 14px 15px),
+    radial-gradient(circle at 30% 25%, #fff 0, #9eaab4 30%, #e5e9e9 52%, #657383 100%);
+  box-shadow: 0 8px 26px rgba(35, 54, 76, 0.3);
+}
+
+.antique-clock {
+  width: 320px;
+  aspect-ratio: 1;
+  position: absolute;
+  top: -72px;
+  right: -72px;
+  border: 12px double rgba(31, 44, 62, 0.78);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 57%, rgba(40, 50, 64, 0.13) 58% 60%, transparent 61%),
+    repeating-conic-gradient(from 0deg, rgba(37, 46, 59, 0.4) 0deg 1deg, transparent 1deg 15deg),
+    linear-gradient(145deg, #d8d8d5, #9ba6ad);
+  box-shadow: inset 0 0 0 8px rgba(245, 245, 238, 0.7), 0 12px 26px rgba(31, 44, 62, 0.25);
+  color: #25334b;
+}
+
+.antique-clock span {
+  position: absolute;
+  font: 700 20px "Playfair Display", serif;
+}
+
+.clock-xii { top: 28px; left: 50%; transform: translateX(-50%); }
+.clock-iii { top: 50%; right: 28px; transform: translateY(-50%); }
+.clock-vi { bottom: 28px; left: 50%; transform: translateX(-50%); }
+.clock-ix { top: 50%; left: 28px; transform: translateY(-50%); }
+
+.clock-hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 3px;
+  border-radius: 3px;
+  background: #25334b;
+  transform-origin: bottom;
+}
+
+.clock-hand-hour { height: 66px; transform: rotate(38deg); }
+.clock-hand-minute { height: 94px; transform: rotate(128deg); }
+
+.film-strip {
+  width: 108px;
+  height: 490px;
+  position: absolute;
+  top: 33%;
+  right: -28px;
+  transform: rotate(13deg);
+  border-right: 13px solid #1e2d45;
+  border-left: 13px solid #1e2d45;
+  background: repeating-linear-gradient(to bottom, transparent 0 39px, rgba(30, 45, 69, 0.95) 40px 53px);
+  opacity: 0.9;
+}
+
+.poster-star {
+  position: absolute;
+  color: #1e477d;
+  text-shadow: 0 2px 3px rgba(20, 42, 69, 0.2);
+}
+
+.star-three { bottom: 284px; left: 13%; font-size: 26px; }
+
+.megaphone {
+  width: 150px;
+  height: 72px;
+  position: absolute;
+  bottom: 202px;
+  left: 28px;
+  transform: rotate(-18deg);
+}
+
+.megaphone::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 28px;
+  clip-path: polygon(0 28%, 100% 0, 100% 100%, 0 72%);
+  background: linear-gradient(135deg, #18263b, #586b80);
+  border: 3px solid #f2f0e9;
+}
+
+.megaphone::after {
+  content: "";
+  width: 32px;
+  height: 42px;
+  position: absolute;
+  left: 0;
+  top: 15px;
+  border: 6px solid #1d2b40;
+  border-radius: 50% 0 0 50%;
+  background: #d7dce0;
+}
+
+.megaphone span {
+  width: 24px;
+  height: 34px;
+  position: absolute;
+  left: 48px;
+  bottom: -19px;
+  background: #24354d;
+  clip-path: polygon(0 0, 100% 0, 75% 100%, 25% 100%);
+}
+
+.cassette {
+  width: 222px;
+  height: 116px;
+  position: absolute;
+  right: 32px;
+  bottom: 40px;
+  transform: rotate(-7deg);
+  border: 5px solid #26354b;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #87939d, #d4d7d5 45%, #6f7a85);
+  box-shadow: 0 14px 24px rgba(26, 42, 62, 0.32);
+}
+
+.cassette-window {
+  position: absolute;
+  inset: 14px 25px 42px;
+  border: 4px solid #26354b;
+  background: linear-gradient(#485362, #111b29);
+}
+
+.cassette-reel {
+  width: 24px;
+  height: 24px;
+  position: absolute;
+  bottom: 14px;
+  border: 4px solid #26354b;
+  border-radius: 50%;
+  background: #dce1e0;
+}
+
+.reel-one { left: 62px; }
+.reel-two { right: 62px; }
+
+.poster-content {
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  padding: 270px 11% 215px;
+  text-align: center;
+}
+
+.poster-school, .poster-location {
+  color: #25446e;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.poster h1 {
+  margin: 18px 0 0;
+  color: #123b78;
+  font-size: clamp(44px, 8vw, 78px);
+  letter-spacing: 0.025em;
+  line-height: 0.98;
+}
+
+.poster-name {
+  margin: 8px 0 12px;
+  color: #173c77;
+  font: 700 clamp(42px, 8vw, 70px)/1.1 "Dancing Script", cursive;
+}
+
+.poster-school {
+  margin: 0;
+  font-size: 12px;
+}
+
+.poster-recipient {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0 0;
+  color: #173c77;
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 700;
+  text-align: center;
+}
+
+.recipient-label {
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.recipient-blank {
+  display: inline-block;
+  max-width: 58%;
+  min-width: 0;
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(20px, 3.5vw, 26px);
+  line-height: 1.2;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-bottom: 2px dotted currentColor;
+  vertical-align: baseline;
+}
+
+.poster-details {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin: 35px auto 0;
+  color: #153a70;
+  font-size: 17px;
+}
+
+.poster-date, .poster-time {
+  margin: 0;
+  padding: 6px 12px;
+  background: rgba(157, 202, 235, 0.46);
+}
+
+.poster-date {
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.poster-time { font-size: 18px; }
+.poster-time span { padding: 0 4px; }
+
+.poster-location {
+  margin: 2px 0 0;
+  font-size: 14px;
+}
+
+.directions-button {
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 0 20px;
+  border-radius: 100px;
+  font-size: 12px;
+}
+
+.poster-message {
+  max-width: 440px;
+  margin: 29px auto 0;
+  color: #263d5b;
+  font-family: "Dancing Script", cursive;
+  font-size: 25px;
+  line-height: 1.5;
+}
+
+.poster-thanks {
+  max-width: 430px;
+  margin: 26px auto 0;
+  color: #36506e;
+  font-family: "Dancing Script", cursive;
+  font-size: 25px;
+  font-style: italic;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.poster h1, .story h2, .details h2, .thank-you h2 {
+  margin: 14px 0 24px;
+  font-family: "Playfair Display", serif;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.poster h1 { font-size: clamp(52px, 8vw, 86px); }
+
+.primary-button {
+  min-height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 2px;
+  color: #fff;
+  background: var(--ink);
+  font: 600 13px "Be Vietnam Pro", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.primary-button:hover {
+  background: var(--pink-dark);
+  transform: translateY(-2px);
+}
+
+.story {
+  padding: 80px 7%;
+  text-align: center;
+  background: #fff;
+}
+
+.story h2, .details h2, .thank-you h2 {
+  font-size: clamp(38px, 4vw, 58px);
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1050px;
+  margin: 40px auto 0;
+  gap: 12px;
+}
+
+.memory-card {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 34px;
+  position: relative;
+}
+
+.memory-card.pink { background: #f4c1be; }
+.memory-card.cream { background: var(--cream); }
+.memory-card.blue { background: var(--blue); }
+
+.card-number {
+  font-family: "Playfair Display", serif;
+  font-size: 13px;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 8px;
+}
+
+.memory-card strong {
+  margin: auto 0 8px;
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+}
+
+.memory-card p {
+  max-width: 220px;
+  margin: 0;
+  color: rgba(36, 48, 59, 0.72);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 30px;
+  min-height: 0;
+  padding: 70px 7%;
+  text-align: center;
+  background: var(--cream);
+}
+
+.details-heading { padding-right: 0; }
+
+.info-list {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  border-top: 1px solid rgba(36, 48, 59, 0.16);
+  text-align: left;
+}
+
+.info-item {
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  border-bottom: 1px solid rgba(36, 48, 59, 0.16);
+}
+
+.info-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(36, 48, 59, 0.4);
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+.info-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.info-item small {
+  color: var(--pink-dark);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.info-item strong { font-size: 14px; }
+
+input, select {
+  width: 100%;
+  height: 52px;
+  border: 1px solid rgba(36, 48, 59, 0.18);
+  border-radius: 0;
+  outline: none;
+  background: #fff;
+  color: var(--ink);
+  padding: 0 14px;
+  font: 13px "Be Vietnam Pro", sans-serif;
+}
+
+input:focus, select:focus {
+  border-color: var(--pink-dark);
+  box-shadow: 0 0 0 3px rgba(241, 170, 169, 0.18);
+}
+
+.thank-you {
+  padding: 72px 10%;
+  text-align: center;
+  background: #fff;
+}
+
+.thank-you h2 {
+  max-width: 760px;
+  margin: 14px auto;
+}
+
+.thank-you > p:last-child {
+  max-width: 540px;
+  margin: 0 auto;
+  color: #647079;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+footer {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  color: #fff;
+  background: var(--ink);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 900px) {
+  .nav { height: 76px; }
+  .nav-links { display: none; }
+  .poster {
+    width: min(calc(100% - 32px), 700px);
+    min-height: 1120px;
+  }
+  .poster-content { padding: 250px 10% 205px; }
+  .antique-clock { width: 280px; }
+  .disco-ball { width: 132px; }
+  .story-grid { grid-template-columns: 1fr; }
+  .memory-card { min-height: 220px; }
+  .details { grid-template-columns: 1fr; gap: 40px; }
+}
+
+@media (max-width: 560px) {
+  .nav { padding: 0 5%; }
+  .poster {
+    width: calc(100% - 20px);
+    min-height: 940px;
+    aspect-ratio: auto;
+    margin: 10px auto 28px;
+  }
+  .poster::before { inset: 10px; }
+  .poster-content { padding: 205px 9% 170px; }
+  .poster h1 { font-size: clamp(34px, 10vw, 50px); }
+  .poster-name { font-size: clamp(38px, 11vw, 56px); }
+  .poster-date { font-size: 20px; }
+  .poster-time { font-size: 15px; }
+  .poster-location { font-size: 12px; }
+  .poster-message, .poster-thanks { font-size: 22px; }
+  .antique-clock { width: 220px; top: -40px; right: -72px; }
+  .antique-clock span { font-size: 15px; }
+  .clock-xii { top: 24px; }
+  .clock-iii { right: 24px; }
+  .clock-vi { bottom: 24px; }
+  .clock-ix { left: 24px; }
+  .disco-ball { width: 98px; top: 118px; left: 14px; }
+  .film-strip { width: 74px; height: 360px; right: -24px; }
+  .star-three { bottom: 220px; font-size: 20px; }
+  .megaphone { width: 112px; height: 54px; bottom: 170px; left: 6px; }
+  .megaphone::before { left: 22px; }
+  .megaphone::after { width: 26px; height: 34px; top: 10px; }
+  .megaphone span { left: 38px; width: 19px; height: 27px; bottom: -16px; }
+  .cassette { width: 154px; height: 86px; right: 12px; bottom: 22px; }
+  .cassette-window { inset: 10px 18px 32px; }
+  .cassette-reel { width: 18px; height: 18px; bottom: 8px; }
+  .reel-one { left: 42px; }
+  .reel-two { right: 42px; }
+  .story, .details, .thank-you { padding-left: 6%; padding-right: 6%; }
+  .story { padding-top: 80px; padding-bottom: 80px; }
+  .story h2, .details h2, .thank-you h2 { font-size: 36px; }
+  .details { padding-top: 80px; padding-bottom: 80px; }
+  .info-item { align-items: flex-start; padding: 22px 0; }
+  .thank-you { padding-top: 60px; padding-bottom: 60px; }
+  footer { height: 72px; }
+  footer span:last-child { display: none; }
+}
+
+  .home-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 28px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(185, 228, 223, 0.75), transparent 45%),
+      #edf7f5;
+  }
+
+  .home-card {
+    width: min(100%, 620px);
+    min-width: 0;
+    padding: 54px 58px 42px;
+    border: 1px solid rgba(23, 63, 66, 0.1);
+    background: rgba(251, 254, 253, 0.94);
+    box-shadow: 0 24px 80px rgba(23, 63, 66, 0.08);
+    text-align: center;
+  }
+
+  .home-brand {
+    justify-content: center;
+    margin-bottom: 48px;
+  }
+
+  .home-brand > span {
+    color: #3f8885;
+    font-family: "Playfair Display", serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+  }
+
+  .home-card .eyebrow {
+    margin-bottom: 18px;
+    color: #3f8885;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-align: center;
+  }
+
+  .home-card h1 {
+    margin: 0;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(42px, 7vw, 64px);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+
+  .home-card h1 span {
+    color: var(--pink-dark);
+  }
+
+  .home-intro {
+    max-width: 430px;
+    margin: 20px auto 32px;
+    color: #647079;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: center;
+  }
+
+  .access-form label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .access-input-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .password-field {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .access-input-row input {
+    min-width: 0;
+    height: 54px;
+    border-color: rgba(23, 63, 66, 0.2);
+  }
+
+  .password-field input {
+    padding-right: 48px;
+  }
+
+  .password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 7px;
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    color: #647079;
+    background: transparent;
+    cursor: pointer;
+    transform: translateY(-50%);
+  }
+
+  .password-toggle:hover {
+    color: var(--ink);
+  }
+
+  .password-toggle:focus-visible {
+    outline: 2px solid var(--pink-dark);
+    outline-offset: 1px;
+  }
+
+  .password-toggle svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .password-toggle svg[hidden] {
+    display: none;
+  }
+
+  .access-input-row .primary-button {
+    flex: 0 0 auto;
+  }
+
+  .access-message {
+    min-height: 20px;
+    margin: 10px 0 0;
+    color: #a34a4a;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .home-note {
+    margin: 22px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(23, 63, 66, 0.12);
+    color: #557a78;
+    font-family: "Dancing Script", cursive;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+
+  @media (max-width: 560px) {
+    .home-page { padding: 16px; }
+    .home-card { padding: 34px 24px 28px; }
+    .home-brand { margin-bottom: 38px; }
+    .access-input-row { flex-direction: column; }
+    .access-input-row .primary-button { align-self: center; }
+  }
+
+  @media (max-width: 340px) {
+    .home-card h1 { font-size: 34px; }
+    .home-card .eyebrow { font-size: 11px; letter-spacing: 0.1em; }
+  }
+
+.invite-page .film-strip,
+.invite-page .megaphone,
+.invite-page .cassette {
+  display: none;
+}
+
+.invite-page .poster-collage::after {
+  content: "✦";
+  position: absolute;
+  right: 42px;
+  bottom: 48px;
+  color: rgba(41, 76, 117, 0.65);
+  font: 230px/1 Georgia, serif;
+  transform: rotate(12deg);
+  filter: drop-shadow(0 6px 6px rgba(27, 43, 61, 0.14));
+}
+
+@media (max-width: 560px) {
+  .invite-page .poster-collage::after {
+    right: 8px;
+    bottom: 24px;
+    font-size: 150px;
+  }
+}

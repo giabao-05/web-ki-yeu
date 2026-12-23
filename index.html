@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dfeeea">
+  <title>Trang chủ · Thiệp mời kỉ yếu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page">
+  <main class="home-card">
+    <a class="brand home-brand" href="index.html" aria-label="Trang chủ">
+      <span>Thư mời kỉ yếu</span>
+    </a>
+    <p class="eyebrow">ĐOÀN GIA BẢO · THPT QUỲNH CÔI</p>
+    <h1>GRADUATION<br><span>CEREMONY</span></h1>
+    <p class="home-intro">Nhập mật khẩu trên thiệp mời của bạn vào ô dưới đây !</p>
+
+    <form class="access-form" id="access-form">
+      <label for="invite-password">Mật khẩu thiệp mời</label>
+      <div class="access-input-row">
+        <div class="password-field">
+          <input id="invite-password" name="password" type="password" placeholder="Nhập mật khẩu" autocomplete="off" required>
+          <button class="password-toggle" id="password-toggle" type="button" aria-label="Hiện mật khẩu" aria-pressed="false">
+            <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" hidden>
+              <path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"></path>
+              <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15.7 15.7 0 0 1-3.1 3.9M6.2 6.2C3.5 8.1 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.2-.6"></path>
+            </svg>
+          </button>
+        </div>
+        <button class="primary-button" type="submit">Mở thiệp <span aria-hidden="true">→</span></button>
+      </div>
+      <p class="access-message" id="access-message" role="alert"></p>
+    </form>
+
+    <p class="home-note">Hope you can be a part of my beautiful youth</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
