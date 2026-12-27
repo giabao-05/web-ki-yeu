@@ -14,7 +14,7 @@ const inviteData = [
   { so: 13, x1: "em", ten: "Vũ Thùy Linh", x2: "anh", cauChuc: "Thank you for being a Part of my youth. This February is my yearbook photoshoot and I really hope you can come.", matKhau: "BAO_GRADUATE_VTL" },
   { so: 14, x1: "anh", ten: "Phạm Anh Minh", x2: "em", cauChuc: "Sẽ thật tuyệt nếu những bức ảnh thanh xuân của em có sự góp mặt của anh !", matKhau: "BAO_GRADUATE_PAM" },
   { so: 15, x1: "bạn", ten: "Phạm Hải Yến", x2: "tớ", cauChuc: "Thank you for being a Part of my youth. This February is my yearbook photoshoot and I really hope you can come.", matKhau: "BAO_GRADUATE_PHY" },
-  { so: 16, x1: "anh", ten: "Khương Công Ba", x2: "em", cauChuc: "", matKhau: "BAO_GRADUATE_KCB" }
+  { so: 16, x1: "anh", ten: "Khương Công Ba", x2: "em", cauChuc: "Sẽ thật tuyệt nếu những bức ảnh thanh xuân của em có sự góp mặt của anh !", matKhau: "BAO_GRADUATE_KCB" }
 ];
 
 const accessForm = document.querySelector("#access-form");
